@@ -1,0 +1,291 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #000814;
+  color: #e0e0ff;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ── SOLAR SYSTEM ──────────────────────────────────────── */
+.solar-system {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -10;
+  overflow: hidden;
+}
+
+.sun {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle at 30% 30%, #fff, #ffd700, #ff8c00, #ff4500);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 
+    0 0 60px #ffd700,
+    0 0 120px #ff8c00,
+    0 0 200px #ff4500;
+  z-index: 1;
+}
+
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 50%;
+  animation: spin linear infinite;
+}
+
+.planet {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--size);
+  height: var(--size);
+  background: var(--color);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 15px var(--glow);
+}
+
+/* Planets & orbits */
+.mercury-orbit { --radius: 120px; animation-duration: 8s; }
+.mercury       { --size: 12px; --color: #a9a9a9; --glow: #c0c0c0; }
+
+.venus-orbit   { --radius: 160px; animation-duration: 20s; }
+.venus         { --size: 18px; --color: #e39e6e; --glow: #d4a373; }
+
+.earth-orbit   { --radius: 210px; animation-duration: 36s; }
+.earth         { --size: 20px; --color: #3a82f6; --glow: #60a5fa; }
+
+.mars-orbit    { --radius: 270px; animation-duration: 68s; }
+.mars          { --size: 16px; --color: #c2410c; --glow: #f97316; }
+
+.jupiter-orbit { --radius: 360px; animation-duration: 200s; }
+.jupiter       { --size: 45px; --color: #d97706; --glow: #fbbf24; }
+
+.saturn-orbit  { --radius: 440px; animation-duration: 500s; }
+.saturn { 
+  --size: 38px; 
+  --color: #eab308; 
+  --glow: #fde047;
+}
+.saturn::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 4px solid #fde047;
+  border-radius: 50%;
+  opacity: 0.5;
+  transform: rotate(15deg);
+}
+
+.uranus-orbit  { --radius: 520px; animation-duration: 1400s; }
+.uranus        { --size: 28px; --color: #67e8f9; --glow: #a5f3fc; }
+
+.neptune-orbit { --radius: 600px; animation-duration: 2800s; }
+.neptune       { --size: 28px; --color: #3b82f6; --glow: #60a5fa; }
+
+.orbit {
+  width: calc(var(--radius) * 2);
+  height: calc(var(--radius) * 2);
+}
+
+@keyframes spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ── APP CONTAINER ──────────────────────────────────────── */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+  margin: 0 auto;
+  background: rgba(8, 5, 35, 0.84);
+  border-radius: 16px;
+  box-shadow: 0 10px 50px rgba(0,0,0,0.7), 0 0 40px rgba(100, 200, 255, 0.18);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(120, 180, 255, 0.22);
+  overflow: hidden;
+}
+
+h1 {
+  text-align: center;
+  padding: 1.4rem;
+  background: linear-gradient(135deg, #6c5ce7, #5a4bc7);
+  color: white;
+  font-size: 1.7rem;
+  margin: 0;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 1rem;
+  border: none;
+  background: none;
+  font-size: 1.05rem;
+  cursor: pointer;
+  color: #ccc;
+  transition: all 0.2s;
+}
+
+.tab-btn.active {
+  background: rgba(108, 92, 231, 0.2);
+  border-bottom: 3px solid #6c5ce7;
+  font-weight: 600;
+  color: #a0d8ef;
+}
+
+.input-row {
+  display: flex;
+  padding: 1rem;
+  gap: 0.8rem;
+  background: rgba(0,0,0,0.25);
+}
+
+#taskInput {
+  flex: 1;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  font-size: 1.05rem;
+  background: rgba(30,30,60,0.6);
+  color: white;
+}
+
+#taskInput:focus {
+  outline: none;
+  border-color: #6c5ce7;
+  box-shadow: 0 0 0 3px rgba(108,92,231,0.3);
+}
+
+#addBtn {
+  padding: 0 1.8rem;
+  background: #6c5ce7;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#addBtn:hover {
+  background: #5a4bc7;
+}
+
+ul {
+  list-style: none;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-size: 1.1rem;
+  color: #e0e0ff;
+}
+
+li:last-child {
+  border-bottom: none;
+}
+
+li.completed {
+  opacity: 0.75;
+  background: rgba(0,0,0,0.2);
+}
+
+li.completed span {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+/* Hide delete button on completed tasks */
+li.completed .btn-delete {
+  display: none;
+}
+
+.task-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  cursor: pointer;
+  user-select: none;
+}
+
+.task-checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: #6c5ce7;
+  cursor: pointer;
+  margin: 0;
+}
+
+.task-label span {
+  flex: 1;
+  word-break: break-word;
+}
+
+li button {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: 0.15s;
+}
+
+.btn-delete {
+  background: #ff7675;
+  color: white;
+}
+
+.btn-delete:hover {
+  background: #e65b5a;
+}
+
+.btn-restore {
+  background: #00b894;
+  color: white;
+}
+
+.btn-restore:hover {
+  background: #00a37d;
+}
+
+.empty-text {
+  text-align: center;
+  color: #aaa;
+  padding: 2.5rem 1rem;
+  font-style: italic;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
